@@ -17,3 +17,16 @@ if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').mat
     });
   }, {passive: true});
 }
+
+const bookingDialog = document.getElementById('booking-dialog');
+const bookingTrigger = document.querySelector('.booking-trigger');
+if (bookingDialog && bookingTrigger) {
+  bookingTrigger.addEventListener('click', () => bookingDialog.showModal());
+  bookingDialog.querySelectorAll('.booking-choice').forEach(link => {
+    link.addEventListener('click', () => bookingDialog.close());
+  });
+  bookingDialog.addEventListener('click', event => {
+    const bounds = bookingDialog.getBoundingClientRect();
+    if (event.target === bookingDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) bookingDialog.close();
+  });
+}
