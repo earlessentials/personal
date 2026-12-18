@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pearlinglim.com/pocket/sitemap.xml
