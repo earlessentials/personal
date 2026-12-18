@@ -21,7 +21,7 @@ if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').mat
 const bookingDialog = document.getElementById('booking-dialog');
 const bookingTrigger = document.querySelector('.booking-trigger');
 if (bookingDialog && bookingTrigger) {
-  bookingTrigger.addEventListener('click', () => bookingDialog.showModal());
+  bookingTrigger.addEventListener('click', event => { event.preventDefault(); bookingDialog.showModal(); });
   bookingDialog.querySelectorAll('.booking-choice').forEach(link => {
     link.addEventListener('click', () => bookingDialog.close());
   });
