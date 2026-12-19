@@ -46,6 +46,6 @@
   if(event.detail==='motion'){forceReduced=!forceReduced;show();}
   if(event.detail==='storage'){storageUnavailable=true;memorySeen=false;show();}
  });
- function enableStyle(){styleReady=true;if(welcomeStyle)welcomeStyle.media='all';if(!read(key))later(show,250);}
+ function enableStyle(){styleReady=true;if(welcomeStyle)welcomeStyle.media='all';if(!read(key)||new URLSearchParams(location.search).get('welcome')==='cheers')later(show,250);}
  if(!welcomeStyle||welcomeStyle.sheet)enableStyle();else welcomeStyle.addEventListener('load',enableStyle,{once:true});
 })();
