@@ -13,13 +13,13 @@ export default function ThanksPage() {
   return <InnerPage
     eyebrow="Turtle mail received"
     title="Your message is swimming over."
-    intro={`Thank you. The note has been sent to ${site.contactEmail}.`}
+    intro={`Thank you. Your note has been submitted for delivery to ${site.contactEmail}.`}
     variant="contact"
   >
     <section className="empty-state" aria-labelledby="thanks-title">
       <TurtleArt/>
       <h2 id="thanks-title">The post office has it now.</h2>
-      <p>If this was the first live submission, Pearling may need to confirm the FormSubmit activation email once. After that, future notes arrive automatically.</p>
+      <p>I’ll reply to the email address you left. If you don’t hear back, you can email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> directly.</p>
       <Link href="/">Return to Pearl&apos;s Cove →</Link>
     </section>
   </InnerPage>;

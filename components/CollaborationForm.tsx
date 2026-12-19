@@ -1,14 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { TurtleArt } from "./MarineArt";
 import { site } from "@/content/site";
 
 const formEndpoint = `https://formsubmit.co/${site.contactEmail}`;
 const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pearlinglim.com";
 
 export function CollaborationForm() {
-  const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -28,16 +26,14 @@ export function CollaborationForm() {
     const replyTo = form.elements.namedItem("_replyto");
     if (subject instanceof HTMLInputElement) subject.value = `[Pearl's Cove Collaboration] ${String(data.get("name"))}`;
     if (replyTo instanceof HTMLInputElement) replyTo.value = String(data.get("email"));
-    setSent(true);
-    form.submit();
+    try {
+      // Keep the form mounted while the browser posts to FormSubmit.
+      // FormSubmit handles verification and redirects only after processing.
+      HTMLFormElement.prototype.submit.call(form);
+    } catch {
+      setErrors({ submit: "The letter could not leave this page. Please try again or email me directly." });
+    }
   }
-
-  if (sent) return <div className="collab-sent" role="status">
-    <TurtleArt/>
-    <h2>The turtle has the letter.</h2>
-    <p>Your collaboration note is being sent to <strong>{site.contactEmail}</strong>. If this is the first live submission, FormSubmit may ask Pearling to confirm the email once.</p>
-    <button type="button" onClick={() => setSent(false)}>Write another note</button>
-  </div>;
 
   return <form className="collab-form" action={formEndpoint} method="POST" onSubmit={submit} noValidate>
     <input type="hidden" name="_subject" value="[Pearl's Cove Collaboration] New collaboration note" />
@@ -65,6 +61,8 @@ export function CollaborationForm() {
     <label>Success<textarea name="success" rows={4} placeholder="If this goes well, what does success look like six months from now?"/></label>
     <label>Anything else?<textarea name="anythingElse" rows={4} placeholder="Anything I should know before I reply?"/></label>
     <button className="send-button" type="submit">Send it with the turtle <span aria-hidden="true">→</span></button>
-    <p className="form-note">This sends your collaboration note to {site.contactEmail}. No email app required.</p>
+    <p className="form-note">This sends your collaboration note to {site.contactEmail}. You’ll complete a verification step before returning to my website.</p>
+    {errors.submit && <p className="field-error" role="alert">{errors.submit}</p>}
+    <p className="form-note">If sending does not work, you can email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> directly.</p>
   </form>;
 }

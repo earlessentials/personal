@@ -1,14 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { BottleArt, TurtleArt } from "./MarineArt";
+import { TurtleArt } from "./MarineArt";
 import { site } from "@/content/site";
 
 const formEndpoint = `https://formsubmit.co/${site.contactEmail}`;
 const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://pearlinglim.com";
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -27,11 +26,14 @@ export function ContactForm() {
     const replyTo = form.elements.namedItem("_replyto");
     if (subject instanceof HTMLInputElement) subject.value = `[Pearl's Cove] ${String(data.get("intent"))} from ${String(data.get("name"))}`;
     if (replyTo instanceof HTMLInputElement) replyTo.value = String(data.get("email"));
-    setSent(true);
-    form.submit();
+    try {
+      // Keep the form mounted while the browser posts to FormSubmit.
+      // FormSubmit handles verification and redirects only after processing.
+      HTMLFormElement.prototype.submit.call(form);
+    } catch {
+      setErrors({ submit: "The letter could not leave this page. Please try again or email me directly." });
+    }
   }
-
-  if (sent) return <div className="sent-message" role="status"><BottleArt/><p className="kicker">Letter handed over</p><h2>The turtle is swimming it across.</h2><p>Your message is being sent to <strong>{site.contactEmail}</strong>. If this is the first live submission, FormSubmit may ask Pearling to confirm the email once.</p><button onClick={() => setSent(false)}>Write another letter</button></div>;
 
   return <div className="contact-scene">
     <div className="underwater-post-scene" aria-hidden="true">
@@ -55,7 +57,9 @@ export function ContactForm() {
       <label>Which current is this floating in on? <span className="optional-label">(Optional)</span><select name="projectType" defaultValue=""><option value="">Choose a project area...</option><option>Brand strategy</option><option>Copywriting</option><option>Human Design</option><option>AI and systems</option><option>Speaking and workshops</option><option>Pearl&apos;s Cove</option><option>Something wonderfully unusual</option></select></label>
       <label>Your message<textarea name="message" rows={7} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} placeholder="Drop your letter below. Long, short, thoughtful, or wonderfully unhinged, we'll read it." required/></label>{errors.message && <span id="message-error" className="field-error">{errors.message}</span>}
       <button className="send-button" type="submit">Give the letter to the turtle <span>→</span></button>
-      <p className="form-note">This sends your message to {site.contactEmail}. No email app required.</p>
+      <p className="form-note">This sends your message to {site.contactEmail}. You’ll complete a verification step before returning to my website.</p>
+      {errors.submit && <p className="field-error" role="alert">{errors.submit}</p>}
+      <p className="form-note">If sending does not work, you can email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> directly.</p>
     </form>
   </div>;
 }

@@ -55,6 +55,10 @@ The map is the primary navigation. The compass is a complete keyboard-accessible
 
 The contact and collaboration forms validate required fields and POST the visitor's submitted fields to FormSubmit, addressed to the public contact email in `content/site.ts`. The `_next` field is a public return URL ending in `/thanks/`, configured by `NEXT_PUBLIC_SITE_URL`. It is not a secret. The forms do not enumerate or submit private environment variables.
 
+Run `node scripts/test-forms.mjs` after building for isolated form regressions at mobile and desktop widths. All external requests are intercepted; no email is sent.
+
+The forms stay mounted until the browser posts to FormSubmit; they never display a local success screen before provider processing. The portfolio also returns to `/thanks/`. FormSubmit handles its verification and any provider-side errors; these are not observable by the static site. Direct email is offered as a fallback.
+
 FormSubmit may require one-time activation by the recipient. Do not commit SMTP passwords, API keys, or provider secrets to a public repository.
 
 Before launch: optimize the video, provide a real Open Graph image, update the production domain in `app/layout.tsx`, `app/sitemap.ts`, and `app/robots.ts`, run automated accessibility checks, and test keyboard and touch interactions on target devices.
