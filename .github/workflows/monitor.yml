@@ -1,0 +1,27 @@
+name: Monthly public discoverability monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 1 * *'
+permissions:
+  contents: read
+concurrency:
+  group: public-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          AUDIT_BASE_URL: https://pearlinglim.com
+      - name: Summarize public lab observations without extra artifact storage
+        if: always()
+        run: node scripts/report-summary.mjs

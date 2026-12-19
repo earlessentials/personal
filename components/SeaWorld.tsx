@@ -11,6 +11,7 @@ import { CompassMenu } from "./CompassMenu";
 import { PearlModal } from "./PearlModal";
 import { SocialStarfish } from "./SocialStarfish";
 import { assetPath } from "@/lib/paths";
+import { MotionPreference } from "./MotionPreference";
 
 function PearlButton({ pearl, onOpen }: { pearl: Pearl; onOpen: (pearl: Pearl) => void }) {
   return <button
@@ -38,6 +39,7 @@ export function SeaWorld() {
 
   return <main id="main-content" className="sea-page" onPointerMove={move} ref={sea}>
     <a className="skip-link" href="#destinations">Skip to destinations</a>
+    <div className="motion-preference"><MotionPreference/></div>
     <video className="sea-video" autoPlay muted loop playsInline preload="metadata" poster={assetPath("/art/sea-poster.svg")} aria-hidden="true">
       <source src={assetPath("/media/sea.mp4")} type="video/mp4" />
     </video>

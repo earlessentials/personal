@@ -58,3 +58,9 @@ The contact and collaboration forms validate required fields and POST the visito
 FormSubmit may require one-time activation by the recipient. Do not commit SMTP passwords, API keys, or provider secrets to a public repository.
 
 Before launch: optimize the video, provide a real Open Graph image, update the production domain in `app/layout.tsx`, `app/sitemap.ts`, and `app/robots.ts`, run automated accessibility checks, and test keyboard and touch interactions on target devices.
+
+## Public discoverability and permanent safeguards
+
+Read [AGENTS.md](AGENTS.md) and [the maintenance guide](docs/DISCOVERABILITY.md) before changing public metadata, content, paid access or deployment. `content/discovery.json` is the reviewed public registry; it generates the sitemap, RSS directory, llms.txt and machine-readable resource directory without fetching paid content. `/stalk/` is the central identity directory; the portfolio intentionally remains unindexed by owner instruction.
+
+Use Node 24. Run `npm run lint`, `npm run test:discovery`, `npm run test:paid`, `npm run build`, `npm run check:seo` and `npm run test:browser` (install Chromium with `npx playwright install chromium`). Pull requests verify without deploying; production deployment runs all gates. A monthly public monitor and post-deployment IndexNow notification use free tools and no paid APIs. External-account setup and evidence-building priorities are in the guide.

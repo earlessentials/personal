@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ShellInterior } from "@/components/ShellInterior";
@@ -11,7 +12,8 @@ export function generateStaticParams() { return worlds.map(({ id }) => ({ slug: 
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const world = worldById((await params).slug);
-  return { title: world?.title ?? "Unknown world", description: world?.shortDescription };
+  if (!world) return { title: "Unknown world", robots: { index: false } };
+  return pageMetadata(`/worlds/${world.id}/`);
 }
 
 export default async function WorldPage({ params }: { params: Promise<{ slug: string }> }) {

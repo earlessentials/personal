@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 
 export const metadata = {
   title: "Message Sent",
+  robots: { index: false, follow: true },
   description: "Your turtle mail is on its way.",
 };
 

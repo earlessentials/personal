@@ -1,8 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import { InnerPage } from "@/components/InnerPage";
 import { pearls } from "@/content/pearls";
 import { assetPath } from "@/lib/paths";
 
-export const metadata = { title: "The Pearl Archive", description: "Small things I decided not to lose." };
+export const metadata = pageMetadata("/pearls/");
 
 export default function PearlsPage() {
   return <InnerPage eyebrow="The archive beneath the reef" title="The Pearl Archive" intro="Small things I decided not to lose." variant="pearls">

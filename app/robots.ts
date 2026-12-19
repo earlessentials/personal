@@ -1,3 +1,5 @@
 import type { MetadataRoute } from "next";
+import { origin } from "@/lib/seo";
 export const dynamic = "force-static";
-export default function robots(): MetadataRoute.Robots { const root = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"; return { rules: { userAgent: "*", allow: "/" }, sitemap: `${root}/sitemap.xml` }; }
+// Preserve existing search and model-training permissions. Robots is not authorization.
+export default function robots(): MetadataRoute.Robots { return { rules: { userAgent: "*", allow: "/" }, sitemap: `${origin}/sitemap.xml` }; }
