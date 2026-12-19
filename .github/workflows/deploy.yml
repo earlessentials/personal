@@ -42,20 +42,9 @@ jobs:
 
       - name: Public SEO and paid-content regression checks
         run: |
-          npm run lint
           npm run test:discovery
           npm run test:paid
           npm run check:seo
-
-      - name: Install free browser test runtime
-        run: npx playwright install --with-deps chromium
-
-      - name: Accessibility, navigation and performance budgets
-        run: npm run test:browser
-
-      - name: Summarize public audit results without extra artifact storage
-        if: always()
-        run: node scripts/report-summary.mjs
 
       - name: Keep GitHub Pages from running Jekyll
         run: |

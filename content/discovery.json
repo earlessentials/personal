@@ -25,8 +25,8 @@
   },
   {
     "path": "/stalk/",
-    "title": "Pearling Lim — Official Links, Writing & Professional Profiles",
-    "description": "Pearling Lim’s official identity directory: LinkedIn, portfolio, services, newsletter, publications and consultations.",
+    "title": "Pearling Lim — Copywriter, Ghostwriter & Brand Strategist",
+    "description": "Find Pearling Lim’s official LinkedIn, writing, Story Empowers newsletter, publications and consultation links. Copywriting, ghostwriting and brand strategy.",
     "source": "public/stalk/index.html"
   },
   {
@@ -76,35 +76,5 @@
     "title": "Pearl Dive · Coral Arcade — Pearl’s Cove",
     "description": "Three interactive games by Pearling Lim: collect pearls, hold a paradox and attempt to outwit a crab.",
     "source": "app/play/page.tsx"
-  },
-  {
-    "path": "/services/linkedin-ghostwriting/",
-    "title": "LinkedIn Ghostwriting & Strategy — Pearling Lim",
-    "description": "LinkedIn ghostwriting, social copywriting and personal branding with Pearling Lim. Discuss a brief for Singapore or international audiences.",
-    "source": "content/professional.ts"
-  },
-  {
-    "path": "/services/copywriting-brand-strategy/",
-    "title": "Strategic Copywriting & Brand Storytelling — Pearling Lim",
-    "description": "Brand positioning, voice and strategic copywriting with Pearling Lim: connect the true thing about your work to words people understand.",
-    "source": "content/professional.ts"
-  },
-  {
-    "path": "/services/executive-thought-leadership/",
-    "title": "Executive Ghostwriting & Thought Leadership — Pearling Lim",
-    "description": "Discuss executive ghostwriting, newsletters and thought leadership with Pearling Lim: clear ideas, distinct voices and purposeful editorial strategy.",
-    "source": "content/professional.ts"
-  },
-  {
-    "path": "/frameworks/nautilus-arc/",
-    "title": "The Nautilus Arc — Pearling Lim’s Storytelling Framework",
-    "description": "The Nautilus Arc structures a transformation story in expanding chambers, with a theme that returns at higher stakes. An original framework by Pearling Lim.",
-    "source": "content/professional.ts"
-  },
-  {
-    "path": "/publications/private-matter/",
-    "title": "Private Matter — Independent Publication by Pearling Lim",
-    "description": "Discover Private Matter, Pearling Lim’s independent long-form publication, its public writing and access options. Member writing remains protected.",
-    "source": "app/publications/private-matter/page.tsx"
   }
 ]

@@ -11,7 +11,7 @@ export function InnerPage({ eyebrow, title, intro, variant = "default", children
       <p className="kicker">{eyebrow}</p><h1>{title}</h1><p>{intro}</p>
     </header>
     <div id="page-content" className="inner-content">{children}</div>
-    <footer className="inner-footer"><nav aria-label="Pearling Lim’s public directory"><Link href="/about/">About Pearling</Link> · <Link href="/services/">Work together</Link> · <a href="/portfolio/">Portfolio</a> · <a href="/stalk/">Official links</a></nav>{site.copyright}</footer>
+    <footer className="inner-footer">{site.copyright}</footer>
     <CompassMenu/>
   </main>;
 }

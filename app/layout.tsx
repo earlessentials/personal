@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><StructuredData value={{ "@context": "https://schema.org", "@graph": [person, { "@type": "WebSite", "@id": websiteId, name: site.title, url: `${origin}/`, inLanguage: "en", publisher: { "@id": personId } }] }}/>{children}</body></html>;
+  return <html lang="en"><head><StructuredData value={{ "@context": "https://schema.org", "@graph": [person, { "@type": "WebSite", "@id": websiteId, name: site.title, url: `${origin}/`, inLanguage: "en", publisher: { "@id": personId } }] }}/></head><body>{children}</body></html>;
 }

@@ -597,7 +597,6 @@ export default function Home() {
   const t = copy[lang];
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
     try {
       const saved = window.localStorage.getItem("fallow-math-preferences");
       if (saved) {
@@ -612,8 +611,6 @@ export default function Home() {
       setConsentRequired(true);
     }
     setHydrated(true);
-    });
-    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

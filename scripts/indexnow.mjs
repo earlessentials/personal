@@ -14,7 +14,13 @@ const after = process.env.INDEXNOW_AFTER || 'HEAD';
 if (!before || !/^[a-f0-9]{40}$/.test(before) || !/^[a-f0-9]{40}$/.test(after)) throw new Error('Full before/after commit hashes are required');
 const changed = execFileSync('git', ['diff', '--name-only', before, after], { encoding: 'utf8' }).trim().split('\n');
 const common = changed.some((p) => ['app/layout.tsx', 'lib/seo.ts', 'content/discovery.json'].includes(p));
-const urlList = pages.filter((p) => common || changed.includes(p.source)).map((p) => `https://${host}${p.path}`);
+let previous = [];
+try { previous = JSON.parse(execFileSync('git', ['show', `${before}:content/discovery.json`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); }
+catch { /* The initial deployment may not have had a public registry. */ }
+validatePages(previous);
+const currentPaths = new Set(pages.map((p) => p.path));
+const retired = previous.filter((p) => !currentPaths.has(p.path));
+const urlList = [...new Set([...pages.filter((p) => common || changed.includes(p.source)), ...retired].map((p) => `https://${host}${p.path}`))];
 if (!urlList.length) console.log('No reviewed public URLs changed.');
 else {
   const response = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ host, key, keyLocation, urlList }), signal: AbortSignal.timeout(30000) });
