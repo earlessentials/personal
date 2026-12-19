@@ -1,0 +1,16 @@
+{
+  "excludedNextRoutes": {
+    "/thanks/": "Transactional confirmation; noindex.",
+    "/lady-in-shore/": "Duplicate biography, canonical /about/.",
+    "/domestications/": "Existing Indonesian creative application; retains its own metadata and language. Not a professional acquisition page.",
+    "/fallowmath/": "Existing financial planning application with its own metadata; outside professional service discovery scope."
+  },
+  "excludedStaticRoots": {
+    "/portfolio/": "Existing explicit noindex/nofollow/noarchive; owner requires it to remain unindexed.",
+    "/privatematter/": "Client application including account and protected readers. Only the separately written public publication overview is registered.",
+    "/plottwist/": "Product/access application; do not infer public content from files.",
+    "/masterclass/": "Review each marketing/recording access boundary before indexing.",
+    "/e-deep/": "Product/access application; unchanged.",
+    "/linkedinstrategy/": "Existing client-rendered guide; meaningful static rendering needs its source project. Preserve rather than duplicate bundle content."
+  }
+}

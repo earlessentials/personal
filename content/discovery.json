@@ -1,0 +1,110 @@
+[
+  {
+    "path": "/",
+    "title": "Pearling Lim — Copywriter & Brand Strategist · Pearl’s Cove",
+    "description": "Explore Pearling Lim’s writing, brand strategy, storytelling, original frameworks and independent projects inside Pearl’s Cove.",
+    "source": "app/page.tsx"
+  },
+  {
+    "path": "/about/",
+    "title": "About Pearling Lim — Brand Strategist, Copywriter & Ghostwriter",
+    "description": "Meet Pearling Lim: brand strategy, copywriting, ghostwriting, original thinking and the creative practice behind Pearl’s Cove.",
+    "source": "app/about/page.tsx"
+  },
+  {
+    "path": "/services/",
+    "title": "Copywriting, Ghostwriting & Brand Strategy — Pearling Lim",
+    "description": "Work with Pearling Lim on strategic copywriting, LinkedIn ghostwriting, thought leadership, personal branding and storytelling.",
+    "source": "app/services/page.tsx"
+  },
+  {
+    "path": "/contact/",
+    "title": "Contact Pearling Lim · The Underwater Post Office",
+    "description": "Send Pearling Lim a project brief, collaboration idea or question about copywriting, ghostwriting and brand strategy.",
+    "source": "app/contact/page.tsx"
+  },
+  {
+    "path": "/stalk/",
+    "title": "Pearling Lim — Official Links, Writing & Professional Profiles",
+    "description": "Pearling Lim’s official identity directory: LinkedIn, portfolio, services, newsletter, publications and consultations.",
+    "source": "public/stalk/index.html"
+  },
+  {
+    "path": "/worlds/thinker/",
+    "title": "Pearling Lim’s Essays & Thinking Frameworks · The Thinker",
+    "description": "Original thinking frameworks, essays and philosophical writing by Pearling Lim, including The Standing Wave and The Existence Gap.",
+    "source": "components/ShellInterior.tsx"
+  },
+  {
+    "path": "/worlds/strategist/",
+    "title": "Brand Positioning & LinkedIn Strategy — Pearling Lim",
+    "description": "Explore Pearling Lim’s approach to positioning, authority, LinkedIn strategy and useful business decisions inside The Strategist.",
+    "source": "components/ShellInterior.tsx"
+  },
+  {
+    "path": "/worlds/storyteller/",
+    "title": "Storytelling & Copywriting Frameworks — Pearling Lim",
+    "description": "Explore the Nautilus Arc, the One-Detail Rule, storytelling examples and narrative analysis by copywriter Pearling Lim.",
+    "source": "components/ShellInterior.tsx"
+  },
+  {
+    "path": "/worlds/builder/",
+    "title": "Pearling Lim’s Tools & The Coral Protocol · The Builder",
+    "description": "Original tools, independent digital projects and The Coral Protocol: Pearling Lim’s framework for building in small living layers.",
+    "source": "components/ShellInterior.tsx"
+  },
+  {
+    "path": "/worlds/explorer/",
+    "title": "Curiosity & Creative Exploration — Pearling Lim",
+    "description": "The Explorer: Pearling Lim’s collection of curiosities, experiments and questions at the edge of the map.",
+    "source": "components/ShellInterior.tsx"
+  },
+  {
+    "path": "/pearls/",
+    "title": "The Pearl Archive — Notes & Ideas by Pearling Lim",
+    "description": "Small ideas, questions, writing and creative gifts collected by Pearling Lim inside Pearl’s Cove.",
+    "source": "app/pearls/page.tsx"
+  },
+  {
+    "path": "/drift/",
+    "title": "The Drift — Creative Prompts & Ideas by Pearling Lim",
+    "description": "Explore Pearling Lim’s jar of questions, creative provocations and unusual ideas inside Pearl’s Cove.",
+    "source": "app/drift/page.tsx"
+  },
+  {
+    "path": "/play/",
+    "title": "Pearl Dive · Coral Arcade — Pearl’s Cove",
+    "description": "Three interactive games by Pearling Lim: collect pearls, hold a paradox and attempt to outwit a crab.",
+    "source": "app/play/page.tsx"
+  },
+  {
+    "path": "/services/linkedin-ghostwriting/",
+    "title": "LinkedIn Ghostwriting & Strategy — Pearling Lim",
+    "description": "LinkedIn ghostwriting, social copywriting and personal branding with Pearling Lim. Discuss a brief for Singapore or international audiences.",
+    "source": "content/professional.ts"
+  },
+  {
+    "path": "/services/copywriting-brand-strategy/",
+    "title": "Strategic Copywriting & Brand Storytelling — Pearling Lim",
+    "description": "Brand positioning, voice and strategic copywriting with Pearling Lim: connect the true thing about your work to words people understand.",
+    "source": "content/professional.ts"
+  },
+  {
+    "path": "/services/executive-thought-leadership/",
+    "title": "Executive Ghostwriting & Thought Leadership — Pearling Lim",
+    "description": "Discuss executive ghostwriting, newsletters and thought leadership with Pearling Lim: clear ideas, distinct voices and purposeful editorial strategy.",
+    "source": "content/professional.ts"
+  },
+  {
+    "path": "/frameworks/nautilus-arc/",
+    "title": "The Nautilus Arc — Pearling Lim’s Storytelling Framework",
+    "description": "The Nautilus Arc structures a transformation story in expanding chambers, with a theme that returns at higher stakes. An original framework by Pearling Lim.",
+    "source": "content/professional.ts"
+  },
+  {
+    "path": "/publications/private-matter/",
+    "title": "Private Matter — Independent Publication by Pearling Lim",
+    "description": "Discover Private Matter, Pearling Lim’s independent long-form publication, its public writing and access options. Member writing remains protected.",
+    "source": "app/publications/private-matter/page.tsx"
+  }
+]

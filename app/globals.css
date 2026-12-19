@@ -260,3 +260,15 @@ a { color: inherit; }
 .shell-private-matter .reading-glow{opacity:.65;transition:opacity .5s}
 .shell-private-matter:hover .reading-glow,.shell-private-matter:focus-visible .reading-glow{opacity:1}
 @media(max-width:760px) and (orientation:portrait){.shell-private-matter .world-label{top:76%;border:0}}
+
+/* Visitors can stop decorative movement without losing the Cove’s default identity. */
+html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-motion="paused"] *::after { animation-play-state: paused !important; transition: none !important; scroll-behavior: auto !important; }
+.motion-preference { position:fixed; bottom:1rem; left:1rem; z-index:40; }
+.motion-preference button { color:#f8f4e9; background:#102e36; border:1px solid #d7c4a3; border-radius:999px; padding:.65rem 1rem; min-height:44px; cursor:pointer; font:inherit; font-size:.8rem; }
+.motion-preference button:focus-visible { outline:3px solid #f8f4e9; outline-offset:4px; }
+
+/* Accessible labels retain the existing sand, ink and sea palette. */
+.loop-example > .world-kicker, .mental-models > header > .world-kicker, .workshop-note > .world-kicker { color:#344b46; }
+.expedition-route > header > .world-kicker, .explorer-interior aside > .world-kicker { color:#fff7e7; }
+.inner-content nav a, .inner-content li > a { display:inline-flex; align-items:center; min-height:32px; padding-block:4px; }
+.inner-content > section + section { margin-top:2rem; }
