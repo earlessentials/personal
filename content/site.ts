@@ -3,7 +3,7 @@ export const site = {
   subtitle: "Aimlessly seaworthy. Chronically mid-thought.",
   entranceLabel: "Break into Pearl’s Cove",
   description:
-    "An explorable personal world of ideas, work, stories, experiments, and curiosities beneath the sea.",
+    "Go ahead, get nosy. Explore Pearl’s Cove, Pearling Lim’s underwater universe of unconventional ideas, storytelling, philosophy, and creative pursuits.",
   contactEmail: "pearling@storyempowers.com",
   copyright: "© 2026 Pearling Lim. All Rights Reserved",
   socials: [
