@@ -1,0 +1,7 @@
+heic-to 1.6.7 by Hopper Gee
+Unmodified browser distribution (dist/iife/heic-to.js), licensed under the GNU LGPL v3 or later.
+Source package: https://registry.npmjs.org/heic-to/-/heic-to-1.6.7.tgz
+Project: https://github.com/hoppergee/heic-to
+Bundled decoder: libheif 1.23.7, https://github.com/strukturag/libheif/tree/v1.23.7
+License: heic-to-LICENSE.txt
+GNU GPL v3: https://www.gnu.org/licenses/gpl-3.0.txt
